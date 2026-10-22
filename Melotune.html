@@ -1,0 +1,790 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Melotune</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Melotune (SaavnMp3) is a lightweight, ad-free Android music player with synced lyrics, offline downloads and no account.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500&display=swap">
+<style>
+/* Layout concept: Material 3 tonal-surface landing page. Sticky top app bar, a hero with two overlapping phone frames,
+   horizontally scrolling screenshot rail, tonal feature cards, release timeline, accordion FAQ, contact cards. */
+:root {
+  --primary: #B02A5B; --on-primary: #FFFFFF;
+  --primary-container: #FFD9E2; --on-primary-container: #3E001D;
+  --secondary-container: #F7DDE3; --on-secondary-container: #2B151B;
+  --tertiary: #00696B; --tertiary-container: #9CF0F1; --on-tertiary-container: #002020;
+  --surface: #FFF8F8; --surface-low: #FFF0F2; --surface-mid: #FBE8EB; --surface-high: #F5E2E5;
+  --on-surface: #22191B; --on-surface-variant: #524345;
+  --outline: #847375; --outline-variant: #D6C2C4;
+  --phone: #2A2124; --shadow: 0 8px 28px rgba(62, 0, 29, .16);
+  --font-display: "Outfit", "Roboto", system-ui, sans-serif;
+  --font-body: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --primary: #FFB1C8; --on-primary: #650033;
+    --primary-container: #8E1146; --on-primary-container: #FFD9E2;
+    --secondary-container: #5A3F46; --on-secondary-container: #FFD9E2;
+    --tertiary: #80D4D5; --tertiary-container: #004F51; --on-tertiary-container: #9CF0F1;
+    --surface: #191113; --surface-low: #22191B; --surface-mid: #261D1F; --surface-high: #312829;
+    --on-surface: #F0DEE0; --on-surface-variant: #D6C2C4;
+    --outline: #9F8C8E; --outline-variant: #524345;
+    --phone: #0E0A0B; --shadow: 0 8px 28px rgba(0, 0, 0, .5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --primary: #FFB1C8; --on-primary: #650033;
+  --primary-container: #8E1146; --on-primary-container: #FFD9E2;
+  --secondary-container: #5A3F46; --on-secondary-container: #FFD9E2;
+  --tertiary: #80D4D5; --tertiary-container: #004F51; --on-tertiary-container: #9CF0F1;
+  --surface: #191113; --surface-low: #22191B; --surface-mid: #261D1F; --surface-high: #312829;
+  --on-surface: #F0DEE0; --on-surface-variant: #D6C2C4;
+  --outline: #9F8C8E; --outline-variant: #524345;
+  --phone: #0E0A0B; --shadow: 0 8px 28px rgba(0, 0, 0, .5);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+body {
+  margin: 0; background: var(--surface); color: var(--on-surface);
+  font: 400 16px/1.6 var(--font-body); -webkit-font-smoothing: antialiased;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; letter-spacing: -.01em; line-height: 1.1; }
+p { margin: 0; }
+a { color: var(--primary); }
+svg.i { width: 24px; height: 24px; fill: currentColor; flex: none; }
+:focus-visible { outline: 3px solid var(--tertiary); outline-offset: 3px; border-radius: 12px; }
+
+.band { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1120px; margin: 0 auto; }
+section { padding-block: 72px; }
+.eyebrow { font: 500 13px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--tertiary); margin-bottom: 14px; }
+.sec-head { display: grid; gap: 12px; margin-bottom: 36px; max-width: 640px; }
+.sec-head h2 { font-size: clamp(30px, 4.5vw, 44px); font-weight: 700; }
+.sec-head p { color: var(--on-surface-variant); font-size: 18px; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 26px; border-radius: 999px; border: 1px solid transparent;
+  font: 500 15px/1 var(--font-body); letter-spacing: .02em; text-decoration: none; cursor: pointer; transition: box-shadow .2s, background .2s; }
+.btn.filled { background: var(--primary); color: var(--on-primary); }
+.btn.filled:hover { box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+.btn.tonal { background: var(--secondary-container); color: var(--on-secondary-container); }
+.btn.tonal:hover { box-shadow: 0 1px 6px rgba(0,0,0,.18); }
+.btn.outline { border-color: var(--outline); color: var(--primary); background: transparent; }
+.btn.outline:hover { background: var(--surface-mid); }
+.btn.sm { min-height: 40px; padding: 0 20px; }
+.icon-btn { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 0; background: transparent; color: var(--on-surface-variant); cursor: pointer; }
+.icon-btn:hover { background: var(--surface-high); }
+.chip { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--outline-variant);
+  font: 500 14px/1 var(--font-body); color: var(--on-surface-variant); white-space: nowrap; }
+.chip.fill { background: var(--surface-high); border-color: transparent; }
+
+/* top app bar */
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--surface); border-bottom: 1px solid var(--outline-variant); }
+header.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding-block: 10px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--on-surface); font: 700 22px/1 var(--font-display); margin-right: auto; }
+.brand .mark { width: 40px; height: 40px; border-radius: 14px; background: var(--primary); color: var(--on-primary); display: grid; place-items: center; }
+nav.links { display: flex; gap: 2px; }
+nav.links a { padding: 10px 16px; border-radius: 999px; color: var(--on-surface-variant); text-decoration: none; font: 500 15px/1 var(--font-body); }
+nav.links a:hover { background: var(--surface-high); color: var(--on-surface); }
+/* hide nav-link text, keep only icon-btn + CTA on very small nav */
+@media (max-width: 380px) { .btn-label { display: none; } }
+@media (max-width: 820px) {
+  nav.links { order: 3; width: 100%; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+  nav.links::-webkit-scrollbar { display: none; }
+  nav.links a { white-space: nowrap; }
+}
+
+/* hero */
+.hero { padding-block: 40px 56px; }
+.hero-panel { background: var(--surface-low); border-radius: 48px; padding: clamp(28px, 5vw, 64px); display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; overflow: hidden; position: relative; }
+.hero-panel::before { content: ""; position: absolute; width: 520px; height: 520px; border-radius: 50%; background: var(--primary-container); right: -140px; top: -120px; opacity: .7; }
+.hero-copy, .hero-art { position: relative; min-width: 0; }
+.eq { display: inline-flex; gap: 3px; align-items: flex-end; height: 16px; }
+.eq i { width: 3px; background: var(--primary); border-radius: 2px; animation: eq 1.1s ease-in-out infinite; }
+.eq i:nth-child(1) { height: 60%; animation-delay: -.2s; } .eq i:nth-child(2) { height: 100%; animation-delay: -.7s; }
+.eq i:nth-child(3) { height: 45%; animation-delay: -.4s; } .eq i:nth-child(4) { height: 80%; animation-delay: -.9s; }
+@keyframes eq { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+.eq i { transform-origin: bottom; }
+.hero h1 { font-size: clamp(42px, 7vw, 76px); font-weight: 800; margin: 20px 0 20px; }
+.hero h1 em { font-style: normal; color: var(--primary); }
+.hero .lede { font-size: 19px; color: var(--on-surface-variant); max-width: 520px; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.trust { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.hero-art { display: flex; justify-content: center; align-items: center; min-height: 440px; }
+.hero-art .phone { width: min(230px, 46%); }
+.hero-art .phone.a { transform: rotate(-4deg) translate(14px, 14px); z-index: 2; }
+.hero-art .phone.b { transform: rotate(5deg) translate(-14px, -18px); }
+@media (max-width: 860px) { .hero-panel { grid-template-columns: 1fr; border-radius: 36px; } .hero-art { min-height: 0; padding-top: 10px; } }
+
+/* phone frame */
+.phone { margin: 0; flex: none; }
+.phone .frame { position: relative; border-radius: 34px; background: var(--phone); padding: 7px; box-shadow: var(--shadow); }
+.phone .screen { position: relative; aspect-ratio: 9 / 19.5; border-radius: 28px; overflow: hidden; background: var(--surface-high); }
+.phone .screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; z-index: 1; }
+.phone .screen img[hidden] { display: none; }
+.sk { position: absolute; inset: 0; padding: 14% 9% 8%; display: flex; flex-direction: column; gap: 10px; color: var(--on-surface-variant); }
+.sk .tag { font: 500 11px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+.sk .cover { aspect-ratio: 1; border-radius: 22px; background: linear-gradient(140deg, var(--primary-container), var(--tertiary-container)); display: grid; place-items: center; color: var(--on-primary-container); }
+.sk .cover svg { width: 38%; height: 38%; }
+.sk .ln { height: 10px; border-radius: 6px; background: var(--outline-variant); opacity: .8; }
+.sk .ln.w1 { width: 70%; } .sk .ln.w2 { width: 45%; } .sk .ln.w3 { width: 85%; }
+.sk .bar { height: 6px; border-radius: 4px; background: var(--outline-variant); position: relative; margin-top: auto; }
+.sk .bar::after { content: ""; position: absolute; inset: 0 55% 0 0; border-radius: 4px; background: var(--primary); }
+.phone figcaption { padding: 16px 6px 0; }
+.phone figcaption b { display: block; font: 600 17px/1.2 var(--font-display); }
+.phone figcaption span { display: block; margin-top: 6px; font-size: 14px; line-height: 1.45; color: var(--on-surface-variant); }
+
+/* facts */
+.facts { padding-block: 8px 0; }
+.facts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.fact { background: var(--surface-mid); border-radius: 24px; padding: 22px 24px; display: grid; gap: 4px; }
+.fact b { font: 700 28px/1.1 var(--font-display); color: var(--on-surface); }
+.fact span { font-size: 14px; color: var(--on-surface-variant); }
+
+/* features */
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+.card { background: var(--surface-low); border-radius: 28px; padding: 26px; display: grid; gap: 14px; align-content: start; min-width: 0; }
+.card h3 { font-size: 20px; font-weight: 600; }
+.card p { color: var(--on-surface-variant); font-size: 15px; }
+.ico { width: 52px; height: 52px; border-radius: 18px; display: grid; place-items: center; }
+.ico.p { background: var(--primary-container); color: var(--on-primary-container); }
+.ico.t { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+.ico.s { background: var(--secondary-container); color: var(--on-secondary-container); }
+
+/* screenshots */
+.shots { background: var(--surface-low); }
+.rail-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+.rail-head .sec-head { margin-bottom: 0; }
+.rail-ctl { display: flex; gap: 8px; }
+.rail-ctl .icon-btn { background: var(--surface-high); color: var(--on-surface); }
+.rail { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 28px 4px 24px; margin: 0 -4px; scrollbar-width: thin; scrollbar-color: var(--outline) transparent; }
+.rail .phone { width: 232px; scroll-snap-align: start; }
+.rail-note { font-size: 14px; color: var(--on-surface-variant); }
+
+/* releases – expandable accordion cards */
+.rel-list { display: grid; gap: 10px; }
+.rel { background: var(--surface-low); border-radius: 22px; overflow: hidden; }
+.rel.latest { background: var(--primary-container); color: var(--on-primary-container); }
+.rel summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; gap: 14px;
+  padding: 18px 22px; -webkit-tap-highlight-color: transparent;
+}
+.rel summary::-webkit-details-marker { display: none; }
+.rel-tag { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 0; }
+.rel .ver { font: 700 22px/1 var(--font-display); }
+.rel .date { font: 500 12px/1 var(--font-mono); letter-spacing: .06em; opacity: .75; }
+.rel .badge {
+  display: inline-block; padding: 3px 10px; border-radius: 999px;
+  background: var(--primary); color: var(--on-primary);
+  font: 500 11px/1 var(--font-body); align-self: flex-start; margin-top: 4px;
+}
+.rel-chev { color: var(--primary); transition: transform .2s; flex: none; }
+.rel.latest .rel-chev { color: var(--on-primary-container); }
+.rel[open] .rel-chev { transform: rotate(180deg); }
+/* smooth open animation via grid trick */
+.rel-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s ease; }
+.rel[open] .rel-body { grid-template-rows: 1fr; }
+.rel-body-inner { overflow: hidden; }
+.rel ul { margin: 0; padding: 0 22px 18px 36px; display: grid; gap: 8px; font-size: 15px; line-height: 1.55; }
+.rel:not(.latest) ul { color: var(--on-surface-variant); }
+.rel.latest ul { color: var(--on-primary-container); opacity: .9; }
+
+/* download */
+.dl-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.dl { background: var(--surface-mid); border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.dl .dl-body { display: flex; flex-direction: column; gap: 16px; flex: 1; }
+.dl .dl-footer { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
+.dl.main { background: var(--primary); color: var(--on-primary); }
+.dl.main p { color: inherit; opacity: .9; }
+.dl.main .btn.filled { background: var(--on-primary); color: var(--primary); }
+.dl h3 { font-size: 24px; font-weight: 700; }
+.dl p { color: var(--on-surface-variant); font-size: 15px; }
+/* code block: sticky copy button that never scrolls */
+.code { position: relative; background: var(--phone); color: #F3E4E7; border-radius: 16px; display: flex; align-items: flex-start; gap: 8px; padding: 0; overflow: hidden; }
+.code .code-text { flex: 1; overflow-x: auto; white-space: pre; padding: 16px 0 16px 18px; font: 500 13px/1.7 var(--font-mono); scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.25) transparent; }
+.code button { flex: none; position: sticky; right: 0; align-self: flex-start; margin: 8px 8px 0 0; width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: #F3E4E7; cursor: pointer; display: grid; place-items: center; }
+.code button:hover { background: rgba(255,255,255,.14); }
+.req { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* built with */
+.stack { display: flex; flex-wrap: wrap; gap: 10px; }
+.stack a { text-decoration: none; }
+.stack .chip { min-height: 40px; padding: 0 18px; font-size: 15px; background: var(--surface-low); border-color: transparent; color: var(--on-surface); }
+.stack a:hover .chip { background: var(--surface-high); }
+.stack .chip small { font-size: 13px; color: var(--on-surface-variant); }
+
+/* faq */
+.faq { display: grid; gap: 10px; max-width: 820px; }
+.faq details { background: var(--surface-low); border-radius: 22px; overflow: hidden; }
+.faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; font: 600 18px/1.35 var(--font-display); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary svg { transition: transform .2s; color: var(--primary); }
+.faq details[open] { background: var(--surface-mid); }
+.faq details[open] summary svg { transform: rotate(180deg); }
+.faq .ans { padding: 0 24px 22px; color: var(--on-surface-variant); display: grid; gap: 10px; }
+
+/* contact */
+.contact-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.cc { display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: inherit; background: var(--surface-low); border-radius: 28px; padding: 26px; transition: background .2s; min-width: 0; }
+.cc:hover { background: var(--surface-high); }
+.cc h3 { font-size: 20px; font-weight: 600; }
+.cc p { color: var(--on-surface-variant); font-size: 15px; }
+.cc .go { color: var(--primary); font: 500 14px/1 var(--font-body); letter-spacing: .03em; margin-top: auto; }
+.cc.mail code { font: 500 14px/1.4 var(--font-mono); overflow-wrap: anywhere; user-select: all; }
+
+footer { background: var(--surface-mid); padding-block: 48px 56px; margin-top: 24px; }
+.foot { display: grid; gap: 28px; grid-template-columns: 1.4fr 1fr 1fr; }
+.foot h4 { margin: 0 0 12px; font: 500 13px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--on-surface-variant); }
+.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15px; }
+.foot a { color: var(--on-surface); text-decoration: none; }
+.foot a:hover { color: var(--primary); text-decoration: underline; }
+.foot p { color: var(--on-surface-variant); font-size: 14px; max-width: 420px; margin-top: 12px; }
+.legal { border-top: 1px solid var(--outline-variant); margin-top: 32px; padding-top: 20px; font-size: 13px; color: var(--on-surface-variant); }
+@media (max-width: 760px) { .foot { grid-template-columns: 1fr; } section { padding-block: 48px; } }
+
+/* ── Global responsive sweep ───────────────────────────────── */
+/* Tablet / large phone */
+@media (max-width: 680px) {
+  .dl-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .facts-grid { grid-template-columns: repeat(2, 1fr); }
+  .grid { grid-template-columns: 1fr; }
+  .sec-head p { font-size: 16px; }
+}
+/* Small phone */
+@media (max-width: 480px) {
+  .hero { padding-block: 24px 40px; }
+  .hero h1 { font-size: clamp(34px, 11vw, 52px); margin: 14px 0 14px; }
+  .hero .lede { font-size: 16px; }
+  .cta-row { gap: 10px; }
+  .btn { min-height: 44px; padding: 0 20px; font-size: 14px; }
+  .btn.sm { min-height: 38px; padding: 0 16px; }
+  .trust { gap: 6px; }
+  .chip { padding: 0 10px; font-size: 13px; min-height: 28px; }
+  .facts-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .fact { border-radius: 18px; padding: 16px 18px; }
+  .fact b { font-size: 22px; }
+  .hero-art { min-height: 320px; }
+  .hero-art .phone { width: min(180px, 44%); }
+  .rail .phone { width: 190px; }
+  .dl { padding: 20px; }
+  .dl h3 { font-size: 20px; }
+  .cc { padding: 20px; }
+  .faq summary { padding: 16px 18px; font-size: 16px; }
+  .faq .ans { padding: 0 18px 18px; }
+  .rel summary { padding: 14px 16px; }
+  .rel ul { padding: 0 16px 14px 28px; font-size: 14px; }
+  .rel .ver { font-size: 18px; }
+  section { padding-block: 40px; }
+  .sec-head { margin-bottom: 24px; }
+  .sec-head h2 { font-size: clamp(26px, 8vw, 36px); }
+}
+/* Very small phone (360px) */
+@media (max-width: 380px) {
+  .hero-art { display: none; }
+  .hero-panel { border-radius: 28px; }
+  .facts-grid { grid-template-columns: 1fr; }
+  nav.links a { padding: 8px 10px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .eq i { animation: none; } html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></symbol>
+    <symbol id="i-lyrics" viewBox="0 0 24 24"><path d="M3 18h12v-2H3v2zM3 6v2h18V6H3zm0 7h18v-2H3v2z"/></symbol>
+    <symbol id="i-queue" viewBox="0 0 24 24"><path d="M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18c-.31-.11-.65-.18-1-.18-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3V8h3V6h-5z"/></symbol>
+    <symbol id="i-offline" viewBox="0 0 24 24"><path d="M5 18h14v2H5zm4.6-2.7L5 10.7l1.4-1.4 3.2 3.2 8-8L19 6l-9.4 9.3z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0012 4c-4.97 0-9 4.03-9 9s4.02 9 9 9a8.994 8.994 0 007.03-14.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></symbol>
+    <symbol id="i-widgets" viewBox="0 0 24 24"><path d="M13 13v8h8v-8h-8zM3 21h8v-8H3v8zM3 3v8h8V3H3zm13.66-1.31L11 7.34 16.66 13l5.66-5.66-5.66-5.65z"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 000 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></symbol>
+    <symbol id="i-touch" viewBox="0 0 24 24"><path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></symbol>
+    <symbol id="i-bug" viewBox="0 0 24 24"><path d="M20 8h-2.81a5.985 5.985 0 00-1.82-1.96L17 4.41 15.59 3l-2.17 2.17a6.002 6.002 0 00-2.83 0L8.41 3 7 4.41l1.62 1.63C7.88 6.55 7.26 7.22 6.81 8H4v2h2.09c-.05.33-.09.66-.09 1v1H4v2h2v1c0 .34.04.67.09 1H4v2h2.81c1.04 1.79 2.97 3 5.19 3s4.15-1.21 5.19-3H20v-2h-2.09c.05-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.04-.67-.09-1H20V8zm-6 8h-4v-2h4v2zm0-4h-4v-2h4v2z"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 2v16a8 8 0 010-16z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></symbol>
+    <symbol id="i-fork" viewBox="0 0 24 24"><path d="M17 3a3 3 0 00-1 5.83V10a1 1 0 01-1 1H9a1 1 0 01-1-1V8.83a3 3 0 10-2 0V10a3 3 0 003 3h2v2.17a3 3 0 102 0V13h2a3 3 0 003-3V8.83A3 3 0 0017 3zM7 3a1 1 0 110 2 1 1 0 010-2zm5 18a1 1 0 110-2 1 1 0 010 2zm5-16a1 1 0 110-2 1 1 0 010 2z"/></symbol>
+  </defs>
+</svg>
+
+<header class="top band">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Melotune home">
+      <span class="mark"><svg class="i"><use href="#i-note"/></svg></span>Melotune
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#releases">What's new</a>
+      <a href="#download">Download</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch light or dark theme"><svg class="i"><use href="#i-theme"/></svg></button>
+    <a class="btn filled sm" href="#download"><svg class="i" style="width:18px;height:18px"><use href="#i-download"/></svg><span class="btn-label">Get the app</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero band">
+    <div class="wrap">
+      <div class="hero-panel">
+        <div class="hero-copy">
+          <span class="chip fill"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Free and open source for Android</span>
+          <h1>Music that stays <em>out of your way.</em></h1>
+          <p class="lede">Melotune is a lightweight, privacy-focused music player. Search, stream and download songs with synced lyrics, with no ads and no account.</p>
+          <div class="cta-row">
+            <a class="btn filled" href="https://github.com/Harshshah6/SaavnMp3-Android/releases/latest" target="_blank" rel="noopener"><svg class="i"><use href="#i-download"/></svg>Download <span data-version>v1.0.21</span></a>
+            <a class="btn outline" href="https://github.com/Harshshah6/SaavnMp3-Android" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg>View on GitHub</a>
+          </div>
+          <div class="trust">
+            <span class="chip">Ad-free</span><span class="chip">No account</span><span class="chip">No tracking</span><span class="chip">MIT licensed</span>
+          </div>
+        </div>
+        <div class="hero-art" id="heroArt"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="facts band">
+    <div class="wrap facts-grid">
+      <div class="fact"><b>Android 7.0+</b><span>Runs on API 24 and newer</span></div>
+      <div class="fact"><b>About 5 MB</b><span>APK size after the v1.0.20 slim-down</span></div>
+      <div class="fact"><b>MP3 · M4A · OGG</b><span>Download formats with lyrics and artwork</span></div>
+      <div class="fact"><b>MIT</b><span>Read it, fork it, improve it</span></div>
+    </div>
+  </div>
+
+  <section id="features" class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Features</div>
+        <h2>Everything a music player needs. Nothing it doesn't.</h2>
+        <p>A Spotify-inspired interface with the details that make daily listening smooth.</p>
+      </div>
+      <div class="grid" id="featureGrid"></div>
+    </div>
+  </section>
+
+  <section id="screenshots" class="shots band">
+    <div class="wrap">
+      <div class="rail-head">
+        <div class="sec-head">
+          <div class="eyebrow">Screenshots</div>
+          <h2>See it in action</h2>
+          <p>Nine screens from the app. Swipe, scroll or use the arrows.</p>
+        </div>
+        <div class="rail-ctl">
+          <button class="icon-btn" type="button" id="prev" aria-label="Previous screenshots"><svg class="i"><use href="#i-left"/></svg></button>
+          <button class="icon-btn" type="button" id="next" aria-label="Next screenshots"><svg class="i"><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+      <div class="rail" id="rail" tabindex="0" aria-label="App screenshots"></div>
+    </div>
+  </section>
+
+  <section id="releases" class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">What's new</div>
+        <h2>Actively maintained</h2>
+        <p>Recent releases, newest first.</p>
+      </div>
+      <div class="rel-list" id="relList">
+        <!-- accordion skeletons while GitHub API loads -->
+        <details class="rel latest" open aria-hidden="true">
+          <summary>
+            <div class="rel-tag">
+              <span class="ver" style="display:inline-block;width:90px;height:22px;border-radius:6px;background:var(--outline-variant);opacity:.3"></span>
+              <span class="date" style="display:inline-block;width:54px;height:12px;border-radius:4px;background:var(--outline-variant);opacity:.3;margin-top:4px"></span>
+            </div>
+            <svg class="i rel-chev"><use href="#i-chev"/></svg>
+          </summary>
+          <div class="rel-body"><div class="rel-body-inner">
+            <ul style="list-style:none;padding:16px 22px 18px;gap:10px">
+              <li style="height:13px;border-radius:6px;background:var(--outline-variant);opacity:.3"></li>
+              <li style="height:13px;border-radius:6px;background:var(--outline-variant);opacity:.3;width:75%"></li>
+              <li style="height:13px;border-radius:6px;background:var(--outline-variant);opacity:.3;width:60%"></li>
+            </ul>
+          </div></div>
+        </details>
+        <details class="rel" aria-hidden="true">
+          <summary>
+            <div class="rel-tag">
+              <span class="ver" style="display:inline-block;width:80px;height:22px;border-radius:6px;background:var(--outline-variant);opacity:.2"></span>
+              <span class="date" style="display:inline-block;width:50px;height:12px;border-radius:4px;background:var(--outline-variant);opacity:.2;margin-top:4px"></span>
+            </div>
+            <svg class="i rel-chev"><use href="#i-chev"/></svg>
+          </summary>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="download" class="band" style="background:var(--surface-low)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Download</div>
+        <h2>Get Melotune</h2>
+        <p>Install the APK, grab it from IzzyOnDroid, or build it yourself.</p>
+      </div>
+      <div class="dl-grid">
+        <div class="dl main">
+          <div class="dl-body">
+            <h3>GitHub Releases</h3>
+            <p>The newest signed APK, straight from the source. Download it, open it on your phone and allow installs from your browser or file manager when Android asks.</p>
+          </div>
+          <div class="dl-footer">
+            <a class="btn filled" id="dlBtn" href="https://github.com/Harshshah6/SaavnMp3-Android/releases/latest" target="_blank" rel="noopener"><svg class="i"><use href="#i-download"/></svg>Download <span data-version>v1.0.21</span></a>
+          </div>
+        </div>
+        <div class="dl">
+          <div class="dl-body">
+            <h3>IzzyOnDroid</h3>
+            <p>Prefer an app store experience with update notifications? Install it through the IzzyOnDroid F-Droid repository.</p>
+          </div>
+          <div class="dl-footer">
+            <a class="btn tonal" href="https://apt.izzysoft.de/packages/com.harsh.shah.saavnmp3" target="_blank" rel="noopener">Open IzzyOnDroid page</a>
+          </div>
+        </div>
+        <div class="dl">
+          <div class="dl-body">
+            <h3>Build from source</h3>
+            <div class="code" id="cloneBox"><span class="code-text" id="cloneText">git clone https://github.com/harshshah6/SaavnMp3-Android.git</span><button type="button" id="copyBtn" aria-label="Copy clone command"><svg class="i"><use href="#i-copy"/></svg></button></div>
+            <p>Open the folder in Android Studio, then build and run on a device or emulator.</p>
+          </div>
+          <div class="dl-footer">
+            <div class="req"><span class="chip">Android Studio</span><span class="chip">Java 17+</span><span class="chip">Kotlin 2.4.0</span><span class="chip">API 24+</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack" class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Built with</div>
+        <h2>Open tools, open code</h2>
+        <p>Melotune stands on some excellent open source projects.</p>
+      </div>
+      <div class="stack">
+        <a href="https://developer.android.com/media/media3/exoplayer" target="_blank" rel="noopener"><span class="chip">Media3 ExoPlayer <small>playback</small></span></a>
+        <a href="https://github.com/arthenica/ffmpeg-kit" target="_blank" rel="noopener"><span class="chip">FFmpegKit <small>MP3 and OGG conversion</small></span></a>
+        <a href="https://github.com/RouHim/jaudiotagger" target="_blank" rel="noopener"><span class="chip">JAudioTagger <small>tags and artwork</small></span></a>
+        <a href="https://lrclib.net/" target="_blank" rel="noopener"><span class="chip">LrcLib <small>synced lyrics</small></span></a>
+        <a href="https://github.com/sumitkolhe/jiosaavn-api" target="_blank" rel="noopener"><span class="chip">saavn.sumit.co <small>unofficial JioSaavn API</small></span></a>
+        <a href="https://developer.android.com/training/data-storage/room" target="_blank" rel="noopener"><span class="chip">Room <small>local storage</small></span></a>
+        <a href="https://github.com/bumptech/glide" target="_blank" rel="noopener"><span class="chip">Glide <small>images</small></span></a>
+        <a href="https://github.com/square/okhttp" target="_blank" rel="noopener"><span class="chip">OkHttp <small>networking</small></span></a>
+        <a href="https://developer.android.com/develop/ui/views/graphics/palette-colors" target="_blank" rel="noopener"><span class="chip">Palette <small>artwork colors</small></span></a>
+        <a href="https://kotlinlang.org/" target="_blank" rel="noopener"><span class="chip">Kotlin and Java 17</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="band" style="background:var(--surface-low)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">FAQ</div>
+        <h2>Questions, answered</h2>
+      </div>
+      <div class="faq" id="faqList"></div>
+    </div>
+  </section>
+
+  <section id="contact" class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Contact</div>
+        <h2>Say hello, report a bug, or lend a hand</h2>
+        <p>Melotune is built in the open. The fastest way to reach the project is on GitHub.</p>
+      </div>
+      <div class="contact-grid" id="contactGrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top"><span class="mark"><svg class="i"><use href="#i-note"/></svg></span>Melotune</a>
+        <p>A lightweight, ad-free Android music player. Also known as SaavnMp3.</p>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="https://github.com/Harshshah6/SaavnMp3-Android" target="_blank" rel="noopener">Source code</a></li>
+          <li><a href="https://github.com/Harshshah6/SaavnMp3-Android/releases" target="_blank" rel="noopener">All releases</a></li>
+          <li><a href="https://github.com/Harshshah6/SaavnMp3-Android/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing guide</a></li>
+          <li><a href="https://github.com/Harshshah6/SaavnMp3-Android/blob/master/LICENSE" target="_blank" rel="noopener">MIT license</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Thanks to</h4>
+        <ul>
+          <li><a href="https://github.com/sumitkolhe/jiosaavn-api" target="_blank" rel="noopener">saavn.sumit.co for the API</a></li>
+          <li><a href="https://github.com/samyak2403" target="_blank" rel="noopener">@Samyak2403 for LrcLib lyrics</a></li>
+          <li><a href="https://github.com/Harshshah6/SaavnMp3-Android/graphs/contributors" target="_blank" rel="noopener">All contributors</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">Melotune is an independent open source project that uses an unofficial JioSaavn API. It is not made or endorsed by JioSaavn. Music and metadata belong to their respective owners.</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  /* ---- Edit these ---- */
+  var CONFIG = {
+    version: "v1.0.21",            /* fallback shown until API responds */
+    repo: "https://github.com/Harshshah6/SaavnMp3-Android",
+    profile: "https://github.com/Harshshah6",
+    ghApiRepo: "Harshshah6/SaavnMp3-Android", /* GitHub API owner/repo */
+    releasesMax: 3,                /* how many releases to show */
+    email: ""                      /* optional: show an email card in Contact */
+  };
+
+  var ICON = function (id, cls) { return '<span class="ico ' + cls + '"><svg class="i"><use href="#' + id + '"/></svg></span>'; };
+
+  /* ---- Helpers ---- */
+  function setVersion(v) {
+    document.querySelectorAll("[data-version]").forEach(function (n) { n.textContent = v; });
+  }
+  setVersion(CONFIG.version); /* set fallback immediately */
+
+  /* Parse GitHub markdown release body → array of plain-text bullet strings.
+     Strips ## headings, handles - / * bullets, skips empty lines. */
+  function parseBody(body) {
+    if (!body) return [];
+    var lines = [];
+    body.split("\n").forEach(function (raw) {
+      var l = raw.trim();
+      if (!l) return;                          /* skip blank */
+      if (/^#{1,6}\s/.test(l)) return;        /* skip heading lines */
+      l = l.replace(/^[-*•]\s*/, "").trim();  /* strip leading bullet char */
+      if (l) lines.push(l);
+    });
+    return lines;
+  }
+
+  /* Format ISO date string → "DD MON" (e.g. "18 OCT") */
+  function fmtDate(iso) {
+    var d = new Date(iso);
+    var months = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+    return d.getDate() + " " + months[d.getMonth()];
+  }
+
+  /* Render a releases array (GitHub API objects) into #relList */
+  function renderReleases(releases) {
+    var list = document.getElementById("relList");
+    if (!list) return;
+    list.innerHTML = releases.slice(0, CONFIG.releasesMax).map(function (r, i) {
+      var tag  = r.tag_name || "";
+      var date = r.published_at ? fmtDate(r.published_at) : "";
+      var bullets = parseBody(r.body || "");
+      var isLatest = i === 0;
+      var liHtml = bullets.length
+        ? bullets.map(function (b) { return "<li>" + b + "</li>"; }).join("")
+        : "<li>No release notes provided.</li>";
+      return '<details class="rel' + (isLatest ? " latest" : "") + '"' + (isLatest ? " open" : "") + '>' +
+        '<summary>' +
+          '<div class="rel-tag">' +
+            '<span class="ver">' + tag + '</span>' +
+            '<span class="date">' + date + '</span>' +
+            (isLatest ? '<span class="badge">Latest</span>' : '') +
+          '</div>' +
+          '<svg class="i rel-chev"><use href="#i-chev"/></svg>' +
+        '</summary>' +
+        '<div class="rel-body"><div class="rel-body-inner"><ul>' + liHtml + '</ul></div></div>' +
+        '</details>';
+    }).join("");
+  }
+
+  /* ---- Fetch releases from GitHub API ---- */
+  /* Hardcoded fallback shown if the network request fails */
+  var FALLBACK_RELEASES = [
+    { tag_name: CONFIG.version, published_at: null, body:
+      "- Material 3 redesign across the main screens, with better dark mode and landscape layouts.\n" +
+      "- Recommendations based on your listening history, favorites and artists.\n" +
+      "- Sleep timer with 15, 30, 45 and 60 minute presets and a fade-out.\n" +
+      "- Playback speed from 0.5x to 2.0x, a shortcut to the system equalizer, quick favoriting and recently played history.\n" +
+      "- Two new home screen widgets: a card and a vinyl-style player."
+    },
+    { tag_name: "v1.0.20", published_at: "2026-09-19T00:00:00Z", body:
+      "- APK size cut by about 55%, from roughly 11 MB to 5 MB.\n" +
+      "- Image loading unified on Glide, and a pull request build workflow added."
+    },
+    { tag_name: "v1.0.19", published_at: "2026-08-30T00:00:00Z", body:
+      "- Drag to reorder the queue, a mini-player progress bar and swipe gestures on the player.\n" +
+      "- Search history chips, a background playback setting, and playlist import and export."
+    }
+  ];
+
+  (function fetchReleases() {
+    var url = "https://api.github.com/repos/" + CONFIG.ghApiRepo + "/releases?per_page=" + CONFIG.releasesMax;
+    fetch(url, { headers: { Accept: "application/vnd.github+json" } })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (releases) {
+        if (!Array.isArray(releases) || releases.length === 0) { renderReleases(FALLBACK_RELEASES); return; }
+
+        /* Update version everywhere */
+        var latest = releases[0];
+        var ver = latest.tag_name || CONFIG.version;
+        setVersion(ver);
+
+        /* Update download button href to the first APK asset, else /releases/latest */
+        var apk = (latest.assets || []).find(function (a) {
+          return a.name && a.name.endsWith(".apk");
+        });
+        var dlBtn = document.getElementById("dlBtn");
+        if (dlBtn && apk) dlBtn.href = apk.browser_download_url;
+
+        /* Render full changelog */
+        renderReleases(releases);
+      })
+      .catch(function () { renderReleases(FALLBACK_RELEASES); });
+  })();
+
+  /* ---- Screens ---- */
+  var SCREENS = [
+    { n: "home", t: "Home", d: "Fresh picks and your recent listening, front and center." },
+    { n: "player", t: "Player", d: "Colour-adaptive artwork, synced lyrics and swipe to skip." },
+    { n: "search", t: "Search", d: "Instant results with history chips and category filters." },
+    { n: "album", t: "Album", d: "Browse full albums and play any track in one tap." },
+    { n: "artist", t: "Artist", d: "Rich artist pages with their top songs and albums." },
+    { n: "music_queue", t: "Queue", d: "Drag to reorder what plays next, or remove tracks." },
+    { n: "widgets", t: "Widgets", d: "Control playback from your home screen." },
+    { n: "settings", t: "Settings", d: "Download format, background playback and more." },
+    { n: "about", t: "About", d: "Version info, credits and project links." }
+  ];
+  var RAW = "https://raw.githubusercontent.com/Harshshah6/SaavnMp3-Android/master/";
+  function sources(n) {
+    return [
+      "screenshots/" + n + ".png",
+      RAW + "fastlane/metadata/android/en-US/images/phoneScreenshots/" + n + ".png",
+      RAW + "fastlane%5Cmetadata%5Candroid%5Cen-US%5Cimages%5CphoneScreenshots%5C" + n + ".png"
+    ];
+  }
+  function phone(s, withCaption, cls) {
+    var fig = document.createElement("figure");
+    fig.className = "phone" + (cls ? " " + cls : "");
+    fig.innerHTML =
+      '<div class="frame"><div class="screen">' +
+      '<div class="sk" aria-hidden="true"><span class="tag">' + s.t + '</span><div class="cover"><svg class="i"><use href="#i-note"/></svg></div>' +
+      '<div class="ln w1"></div><div class="ln w2"></div><div class="ln w3"></div><div class="bar"></div></div>' +
+      '</div></div>' + (withCaption ? '<figcaption><b>' + s.t + '</b><span>' + s.d + '</span></figcaption>' : '');
+    var img = new Image();
+    var list = sources(s.n), i = 0;
+    img.alt = s.t + " screen of the Melotune app";
+    img.decoding = "async";
+    img.onerror = function () { i++; if (i < list.length) { img.src = list[i]; } else { img.remove(); } };
+    img.src = list[0];
+    fig.querySelector(".screen").appendChild(img);
+    return fig;
+  }
+  var hero = document.getElementById("heroArt");
+  hero.appendChild(phone(SCREENS[1], false, "a"));
+  hero.appendChild(phone(SCREENS[0], false, "b"));
+  var rail = document.getElementById("rail");
+  SCREENS.forEach(function (s) { rail.appendChild(phone(s, true)); });
+  function step(dir) { rail.scrollBy({ left: dir * 256 * 2, behavior: "smooth" }); }
+  document.getElementById("prev").onclick = function () { step(-1); };
+  document.getElementById("next").onclick = function () { step(1); };
+
+  /* ---- Features ---- */
+  var FEATURES = [
+    ["i-lock", "p", "Ad-free and private", "High-fidelity streaming without interruptions. No account, no telemetry, zero tracking."],
+    ["i-lyrics", "t", "Synced lyrics", "Dynamic LRC lyrics follow the song in real time. Tap to toggle the view."],
+    ["i-queue", "s", "Queue management", "See what's next, remove songs, and drag and drop to reorder on the fly."],
+    ["i-note", "p", "Smart mini-player", "A persistent mini-player on every screen with a live, colour-adaptive progress bar."],
+    ["i-touch", "t", "Player gestures", "Swipe left or right on the album art to skip to the next or previous track."],
+    ["i-search", "s", "Search with history", "Global search with recent query chips, filters for songs, albums, playlists and artists, and suggestions."],
+    ["i-download", "p", "Multi-format downloads", "Save tracks as MP3, M4A (AAC) or OGG (Vorbis) with embedded lyrics, metadata and high-res artwork."],
+    ["i-offline", "t", "Offline manager", "Browse downloads, inspect audio specs, play offline or delete from storage."],
+    ["i-queue", "s", "Library and playlists", "Create your own playlists and back them up with JSON export and import."],
+    ["i-timer", "p", "Sleep timer and speed", "Sleep timer with fade-out, plus playback speed from 0.5x to 2.0x."],
+    ["i-widgets", "t", "Home screen widgets", "A card widget and a vinyl-style widget put playback controls on your launcher."],
+    ["i-palette", "s", "Modern dark and light UI", "Dynamic colour from the artwork, shimmer loaders and smooth animations in both themes."]
+  ];
+  document.getElementById("featureGrid").innerHTML = FEATURES.map(function (f) {
+    return '<div class="card">' + ICON(f[0], f[1]) + '<h3>' + f[2] + '</h3><p>' + f[3] + '</p></div>';
+  }).join("");
+
+  /* ---- FAQ ---- */
+  var FAQ = [
+    ["Is Melotune free? Are there ads?", "<p>It is free and open source under the MIT license. There are no ads, and playback is never interrupted.</p>"],
+    ["Do I need to create an account?", "<p>No. Open the app and start listening. Melotune has no sign-in, no telemetry and no tracking.</p>"],
+    ["Where does the music come from?", "<p>Songs, albums, artists and playlists come from an unofficial JioSaavn API (saavn.sumit.co). Melotune is an independent project and is not made or endorsed by JioSaavn.</p>"],
+    ["Which Android versions are supported?", "<p>Android 7.0 (API 24) and newer.</p>"],
+    ["Can I download songs for offline listening?", "<p>Yes. Choose MP3, M4A (AAC) or OGG (Vorbis). Downloads include synced lyrics, full metadata and high-resolution artwork. MP3 is the best pick for car stereos and wide compatibility, and M4A keeps the original stream untouched.</p><p>The Offline Download Manager lists everything you saved, shows audio details and lets you delete tracks.</p>"],
+    ["Where do the lyrics come from?", "<p>Synced and plain lyrics are fetched from LrcLib. They scroll in time with the song, and you can tap to switch the view.</p>"],
+    ["Will music keep playing when I close the app?", "<p>That's your choice. A setting lets you keep playing or stop playback when the app is removed from recents.</p>"],
+    ["Can I back up my playlists?", "<p>Yes. Export your playlists to a JSON file and import them on another device or after a reinstall.</p>"],
+    ["How do I install the APK?", "<p>Download the APK from GitHub Releases, open it, and allow installs from your browser or file manager if Android asks. You can also install through IzzyOnDroid to get update notifications.</p>"],
+    ["Something is broken. What should I do?", "<p>Open an issue on GitHub with your Android version and what happened. Pull requests are welcome too, and the contributing guide explains how.</p>"]
+  ];
+  document.getElementById("faqList").innerHTML = FAQ.map(function (q, k) {
+    return '<details' + (k === 0 ? ' open' : '') + '><summary>' + q[0] + '<svg class="i"><use href="#i-chev"/></svg></summary><div class="ans">' + q[1] + '</div></details>';
+  }).join("");
+
+  /* ---- Contact ---- */
+  var cards = [
+    ["i-bug", "p", "Report a bug", "Found something odd? Open an issue with steps to reproduce.", CONFIG.repo + "/issues", "Open an issue"],
+    ["i-star", "t", "Request a feature", "Have an idea for Melotune? Share it on the issue tracker.", CONFIG.repo + "/issues", "Suggest an idea"],
+    ["i-fork", "s", "Contribute code", "Read the contributing guide, fork the repo and send a pull request.", CONFIG.repo + "/blob/master/CONTRIBUTING.md", "Read the guide"],
+    ["i-code", "p", "Follow the developer", "See other projects and updates from Harsh Shah on GitHub.", CONFIG.profile, "Visit profile"]
+  ];
+  var html = cards.map(function (c) {
+    return '<a class="cc" href="' + c[4] + '" target="_blank" rel="noopener">' + ICON(c[0], c[1]) + '<h3>' + c[2] + '</h3><p>' + c[3] + '</p><span class="go">' + c[5] + ' →</span></a>';
+  }).join("");
+  if (CONFIG.email) {
+    html += '<div class="cc mail">' + ICON("i-mail", "t") + '<h3>Email</h3><p>For anything that doesn\'t belong on GitHub.</p><code>' + CONFIG.email + '</code></div>';
+  }
+  document.getElementById("contactGrid").innerHTML = html;
+
+  /* ---- Copy button ---- */
+  var copyBtn = document.getElementById("copyBtn");
+  copyBtn.onclick = function () {
+    var text = document.getElementById("cloneText");
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(text);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    }
+    try {
+      navigator.clipboard.writeText(text.textContent).then(function () {
+        copyBtn.setAttribute("aria-label", "Copied"); setTimeout(function () { copyBtn.setAttribute("aria-label", "Copy clone command"); }, 1600);
+      }, fallback);
+    } catch (e) { fallback(); }
+  };
+
+  /* ---- Theme toggle ---- */
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem("melotune-theme"); if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved); } catch (e) {}
+  document.getElementById("themeBtn").onclick = function () {
+    var cur = root.getAttribute("data-theme");
+    if (!cur) cur = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    var next = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("melotune-theme", next); } catch (e) {}
+  };
+})();
+</script>
+
+</body></html>
