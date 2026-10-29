@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://harshshah6.github.io/melotune-web/sitemap.xml

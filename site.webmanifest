@@ -1,0 +1,22 @@
+{
+  "name": "Melotune - Ad-free Android Music Player",
+  "short_name": "Melotune",
+  "description": "Lightweight, ad-free Android music player with synced lyrics and offline downloads.",
+  "start_url": "./",
+  "scope": "./",
+  "icons": [
+    {
+      "src": "android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#B02A5B",
+  "background_color": "#FFF8F8",
+  "display": "standalone"
+}
