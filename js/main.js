@@ -2,7 +2,7 @@
   "use strict";
   /* ---- Edit these ---- */
   var CONFIG = {
-    version: "v1.0.21",            /* fallback shown until API responds */
+    version: "v1.0.27",            /* fallback shown until API responds */
     repo: "https://github.com/Harshshah6/SaavnMp3-Android",
     profile: "https://github.com/Harshshah6",
     ghApiRepo: "Harshshah6/SaavnMp3-Android", /* GitHub API owner/repo */
@@ -70,22 +70,23 @@
   /* Hardcoded fallback shown if the network request fails */
   var FALLBACK_RELEASES = [
     {
-      tag_name: CONFIG.version, published_at: null, body:
-        "- Material 3 redesign across the main screens, with better dark mode and landscape layouts.\n" +
-        "- Recommendations based on your listening history, favorites and artists.\n" +
-        "- Sleep timer with 15, 30, 45 and 60 minute presets and a fade-out.\n" +
-        "- Playback speed from 0.5x to 2.0x, a shortcut to the system equalizer, quick favoriting and recently played history.\n" +
-        "- Two new home screen widgets: a card and a vinyl-style player."
+      tag_name: "v1.0.27", published_at: "2026-12-21T00:00:00Z", body:
+        "- 10-band studio DSP equalizer (32 Hz - 16 kHz) with Bass Boost, Preamp, presets, and AutoEQ .txt import.\n" +
+        "- Skip Silence, Audio Loudness Normalization, and configurable track Crossfade (2s-10s).\n" +
+        "- External playlist importer for Spotify, Apple Music, YouTube Music, Amazon Music, and CSV/M3U.\n" +
+        "- Material 3 bottom navigation bar, playback continuity across restarts, and app launcher shortcuts.\n" +
+        "- Offline Hinglish lyrics romanizer, per-track timing offset (+/-0.5s), and shareable PNG lyric cards."
     },
     {
-      tag_name: "v1.0.20", published_at: "2026-09-19T00:00:00Z", body:
-        "- APK size cut by about 55%, from roughly 11 MB to 5 MB.\n" +
-        "- Image loading unified on Glide, and a pull request build workflow added."
+      tag_name: "v1.0.26", published_at: "2026-12-17T00:00:00Z", body:
+        "- Real-time frequency waveform seekbar, richer Now Playing gradient, and button tap animations.\n" +
+        "- Moved Recently Played to Library and upgraded equalizer persistence in background playback.\n" +
+        "- Fixed instant lyrics sync on toggle and downloaded collection Play All queueing."
     },
     {
-      tag_name: "v1.0.19", published_at: "2026-08-30T00:00:00Z", body:
-        "- Drag to reorder the queue, a mini-player progress bar and swipe gestures on the player.\n" +
-        "- Search history chips, a background playback setting, and playlist import and export."
+      tag_name: "v1.0.25", published_at: "2026-12-07T00:00:00Z", body:
+        "- Added full Android TV and Android Auto media browse + voice search support.\n" +
+        "- Configurable primary/backup API servers with automatic failover."
     }
   ];
 
@@ -165,17 +166,17 @@
   /* ---- Features ---- */
   var FEATURES = [
     ["i-lock", "p", "Ad-free and private", "High-fidelity streaming without interruptions. No account, no telemetry, zero tracking."],
-    ["i-lyrics", "t", "Synced lyrics", "Dynamic LRC lyrics follow the song in real time. Tap to toggle the view."],
-    ["i-queue", "s", "Queue management", "See what's next, remove songs, and drag and drop to reorder on the fly."],
-    ["i-note", "p", "Smart mini-player", "A persistent mini-player on every screen with a live, colour-adaptive progress bar."],
-    ["i-touch", "t", "Player gestures", "Swipe left or right on the album art to skip to the next or previous track."],
-    ["i-search", "s", "Search with history", "Global search with recent query chips, filters for songs, albums, playlists and artists, and suggestions."],
-    ["i-download", "p", "Multi-format downloads", "Save tracks as MP3, M4A (AAC) or OGG (Vorbis) with embedded lyrics, metadata and high-res artwork."],
-    ["i-offline", "t", "Offline manager", "Browse downloads, inspect audio specs, play offline or delete from storage."],
-    ["i-queue", "s", "Library and playlists", "Create your own playlists and back them up with JSON export and import."],
-    ["i-timer", "p", "Sleep timer and speed", "Sleep timer with fade-out, plus playback speed from 0.5x to 2.0x."],
-    ["i-widgets", "t", "Home screen widgets", "A card widget and a vinyl-style widget put playback controls on your launcher."],
-    ["i-palette", "s", "Modern dark and light UI", "Dynamic colour from the artwork, shimmer loaders and smooth animations in both themes."]
+    ["i-note", "t", "10-band DSP EQ & AutoEQ", "32 Hz–16 kHz studio equalizer with Bass Boost, Preamp, AutoEQ .txt import, Skip Silence, Loudness Normalization, and Crossfade."],
+    ["i-lyrics", "s", "Synced lyrics, Hinglish & Cards", "Real-time LrcLib sync, offline Hinglish romanization, ±0.5s timing offset, and shareable PNG lyric quote cards."],
+    ["i-download", "p", "Import from Spotify & more", "Import playlists from Spotify, Apple Music, YouTube Music, Amazon Music, and CSV/M3U files right into your library."],
+    ["i-queue", "t", "Continuity & live queue", "Automatically restores your last track, queue, and timestamp across app restarts with drag-to-reorder queue controls."],
+    ["i-touch", "s", "Waveform player & gestures", "Real-time audio frequency waveform seekbar, adaptive artwork gradients, and swipe gestures."],
+    ["i-offline", "p", "Multi-format offline downloads", "Save tracks as MP3, M4A (AAC), or OGG with embedded artwork & tags, and open downloaded collections as full playlists."],
+    ["i-search", "t", "Search & API failover", "Instant search with history chips plus automatic primary/backup server failover so playback stays reliable."],
+    ["i-widgets", "s", "Android Auto, TV & Widgets", "Car media library & voice search, D-pad friendly Android TV layouts, 3 home widgets, and launcher shortcuts."],
+    ["i-timer", "p", "Sleep timer and speed", "15–60 min or end-of-track sleep timer with smooth fade-out, plus playback speed from 0.5x to 2.0x."],
+    ["i-queue", "t", "Material 3 bottom navigation", "Clean Home, Search, Library, and Settings tabs with adaptive phone and landscape layouts."],
+    ["i-palette", "s", "Dynamic themes & AMOLED", "Artwork-driven colors, system dark/light modes, shimmer loaders, and smooth animations."]
   ];
   document.getElementById("featureGrid").innerHTML = FEATURES.map(function (f) {
     return '<div class="card">' + ICON(f[0], f[1]) + '<h3>' + f[2] + '</h3><p>' + f[3] + '</p></div>';
@@ -188,8 +189,10 @@
     ["Where does the music come from?", "<p>Songs, albums, artists and playlists come from an unofficial JioSaavn API (saavn.sumit.co). Melotune is an independent project and is not made or endorsed by JioSaavn.</p>"],
     ["Which Android versions are supported?", "<p>Android 7.0 (API 24) and newer.</p>"],
     ["Can I download songs for offline listening?", "<p>Yes. Choose MP3, M4A (AAC) or OGG (Vorbis). Downloads include synced lyrics, full metadata and high-resolution artwork. MP3 is the best pick for car stereos and wide compatibility, and M4A keeps the original stream untouched.</p><p>The Offline Download Manager lists everything you saved, shows audio details and lets you delete tracks.</p>"],
-    ["Where do the lyrics come from?", "<p>Synced and plain lyrics are fetched from LrcLib. They scroll in time with the song, and you can tap to switch the view.</p>"],
-    ["Will music keep playing when I close the app?", "<p>That's your choice. A setting lets you keep playing or stop playback when the app is removed from recents.</p>"],
+    ["Can I import playlists from Spotify or other apps?", "<p>Yes. Go to Library → Import Playlist to import playlists from Spotify, Apple Music, YouTube Music, Amazon Music, or CSV/M3U files and automatically match tracks.</p>"],
+    ["Does Melotune have an equalizer and crossfade?", "<p>Yes. Melotune includes a built-in 10-band studio DSP equalizer (32 Hz–16 kHz) with Bass Boost, Preamp, presets, AutoEQ (.txt) import, Skip Silence, Loudness Normalization, and 2s–10s track Crossfade—all working consistently in the background and over Bluetooth.</p>"],
+    ["Where do the lyrics come from, and can I romanize or share them?", "<p>Synced and plain lyrics are fetched from LrcLib (or embedded tags in downloaded tracks). You can toggle offline Hinglish romanization, adjust per-track sync offset (±0.5s), and long-press lyric lines to share styled PNG quote cards.</p>"],
+    ["Does Melotune support Android Auto and Android TV?", "<p>Yes. It exposes a Media3 browse/voice-search service for Android Auto and dedicated Leanback/D-pad friendly layouts for Android TV, plus automatic playback continuity across app restarts.</p>"],
     ["Can I back up my playlists?", "<p>Yes. Export your playlists to a JSON file and import them on another device or after a reinstall.</p>"],
     ["How do I install the APK?", "<p>Download the APK from GitHub Releases, open it, and allow installs from your browser or file manager if Android asks. You can also install through IzzyOnDroid to get update notifications.</p>"],
     ["Something is broken. What should I do?", "<p>Open an issue on GitHub with your Android version and what happened. Pull requests are welcome too, and the contributing guide explains how.</p>"]
@@ -221,14 +224,22 @@
   var copyBtn = document.getElementById("copyBtn");
   copyBtn.onclick = function () {
     var text = document.getElementById("cloneText");
+    var cmd = (text && text.textContent ? text.textContent : "").replace(/\s+/g, " ").trim();
+    function markCopied() {
+      copyBtn.classList.add("copied");
+      copyBtn.setAttribute("aria-label", "Copied");
+      setTimeout(function () {
+        copyBtn.classList.remove("copied");
+        copyBtn.setAttribute("aria-label", "Copy clone command");
+      }, 1600);
+    }
     function fallback() {
       var r = document.createRange(); r.selectNodeContents(text);
       var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      markCopied();
     }
     try {
-      navigator.clipboard.writeText(text.textContent).then(function () {
-        copyBtn.setAttribute("aria-label", "Copied"); setTimeout(function () { copyBtn.setAttribute("aria-label", "Copy clone command"); }, 1600);
-      }, fallback);
+      navigator.clipboard.writeText(cmd).then(markCopied, fallback);
     } catch (e) { fallback(); }
   };
 

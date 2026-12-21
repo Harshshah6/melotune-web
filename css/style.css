@@ -883,6 +883,7 @@ nav.links a:hover {
   flex-direction: column;
   gap: 16px;
   flex: 1;
+  min-width: 0;
 }
 
 .dl .dl-footer {
@@ -917,37 +918,38 @@ nav.links a:hover {
   font-size: 15px;
 }
 
-/* code block: sticky copy button that never scrolls */
+/* code block: readable command layout with crisp copy button */
 .code {
   position: relative;
   background: var(--phone);
   color: #F3E4E7;
   border-radius: 16px;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 8px;
-  padding: 0;
+  padding: 6px 8px 6px 16px;
+  max-width: 100%;
+  box-sizing: border-box;
   overflow: hidden;
 }
 
 .code .code-text {
-  flex: 1;
-  overflow-x: auto;
-  white-space: pre;
-  padding: 16px 0 16px 18px;
-  font: 500 13px/1.7 var(--font-mono);
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, .25) transparent;
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  padding: 8px 0;
+  font: 500 13px/1.55 var(--font-mono);
+  text-align: left;
+  user-select: all;
 }
 
 .code button {
   flex: none;
-  position: sticky;
-  right: 0;
-  align-self: flex-start;
-  margin: 8px 8px 0 0;
-  width: 40px;
-  height: 40px;
+  margin: 0;
+  width: 38px;
+  height: 38px;
   border: 0;
   border-radius: 50%;
   background: transparent;
@@ -955,10 +957,16 @@ nav.links a:hover {
   cursor: pointer;
   display: grid;
   place-items: center;
+  transition: background .18s ease, color .18s ease;
 }
 
 .code button:hover {
   background: rgba(255, 255, 255, .14);
+}
+
+.code button.copied {
+  color: #80D4D5;
+  background: rgba(128, 212, 213, .16);
 }
 
 .req {

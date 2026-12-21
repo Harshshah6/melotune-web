@@ -11,9 +11,9 @@
   <title>Melotune — Free, Ad-Free &amp; Open Source Android Music Player</title>
   <meta name="title" content="Melotune — Free, Ad-Free &amp; Open Source Android Music Player">
   <meta name="description"
-    content="Melotune (formerly SaavnMp3) is a lightweight, ad-free Android music player with synced lyrics, offline downloads, Material 3 design, and no account required.">
+    content="Melotune (formerly SaavnMp3) is a lightweight, ad-free Android music player with a 10-band studio DSP equalizer, AutoEQ presets, synced lyrics, playlist import, Android Auto/TV, and offline downloads.">
   <meta name="keywords"
-    content="Melotune, SaavnMp3, Android music player, open source music player, ad-free music app, synced lyrics, offline music downloader, Material 3, Android APK">
+    content="Melotune, SaavnMp3, Android music player, open source music player, ad-free music app, 10-band equalizer, AutoEQ, synced lyrics, offline music downloader, Android Auto, Android TV, Material 3, Android APK">
   <meta name="author" content="Harsh Shah">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://harshshah6.github.io/melotune-web/">
@@ -72,10 +72,10 @@
     "alternateName": "SaavnMp3",
     "operatingSystem": "Android 7.0+",
     "applicationCategory": "MultimediaApplication",
-    "description": "Melotune (SaavnMp3) is a lightweight, ad-free Android music player with synced lyrics, offline downloads and no account required.",
+    "description": "Melotune (SaavnMp3) is a lightweight, ad-free Android music player with 10-band DSP EQ, AutoEQ import, synced lyrics, playlist importer, offline downloads, Android Auto & TV, and no account required.",
     "url": "https://harshshah6.github.io/melotune-web/",
     "downloadUrl": "https://github.com/Harshshah6/SaavnMp3-Android/releases/latest",
-    "softwareVersion": "v1.0.21",
+    "softwareVersion": "v1.0.27",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -202,13 +202,14 @@
             <span class="chip fill"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Free and open
               source for Android</span>
             <h1>Music that stays <em>out of your way.</em></h1>
-            <p class="lede">Melotune is a lightweight, privacy-focused music player. Search, stream and download songs
-              with synced lyrics, with no ads and no account.</p>
+            <p class="lede">Melotune is a lightweight, privacy-focused music player for phone, Android Auto, and TV.
+              Stream or download songs with a 10-band studio DSP EQ, AutoEQ presets, synced Hinglish lyrics, and playlist
+              import—with zero ads and no account.</p>
             <div class="cta-row">
               <a class="btn filled" id="heroDlBtn" href="https://github.com/Harshshah6/SaavnMp3-Android/releases/latest?utm_source=melotune-web&amp;utm_medium=referral&amp;utm_campaign=hero_download"
                 target="_blank" rel="noopener"><svg class="i">
                   <use href="#i-download" />
-                </svg>Download <span data-version>v1.0.21</span></a>
+                </svg>Download <span data-version>v1.0.27</span></a>
               <a class="btn outline" href="https://github.com/Harshshah6/SaavnMp3-Android?utm_source=melotune-web&amp;utm_medium=referral&amp;utm_campaign=hero_repo" target="_blank"
                 rel="noopener"><svg class="i">
                   <use href="#i-code" />
@@ -226,10 +227,10 @@
 
     <div class="facts band">
       <div class="wrap facts-grid">
-        <div class="fact"><b>Android 7.0+</b><span>Runs on API 24 and newer</span></div>
-        <div class="fact"><b>About 5 MB</b><span>APK size after the v1.0.20 slim-down</span></div>
-        <div class="fact"><b>MP3 · M4A · OGG</b><span>Download formats with lyrics and artwork</span></div>
-        <div class="fact"><b>MIT</b><span>Read it, fork it, improve it</span></div>
+        <div class="fact"><b>Android 7.0+ · TV · Auto</b><span>Phone, Android Auto &amp; Android TV</span></div>
+        <div class="fact"><b>About 6 MB</b><span>Universal signed release APK</span></div>
+        <div class="fact"><b>MP3 · M4A · OGG</b><span>Downloads with embedded lyrics &amp; art</span></div>
+        <div class="fact"><b>10-Band DSP + AutoEQ</b><span>Built-in studio EQ, bass boost &amp; crossfade</span></div>
       </div>
     </div>
 
@@ -331,7 +332,7 @@
               <a class="btn filled" id="dlBtn" href="https://github.com/Harshshah6/SaavnMp3-Android/releases/latest?utm_source=melotune-web&amp;utm_medium=referral&amp;utm_campaign=download_release"
                 target="_blank" rel="noopener"><svg class="i">
                   <use href="#i-download" />
-                </svg>Download <span data-version>v1.0.21</span></a>
+                </svg>Download <span data-version>v1.0.27</span></a>
             </div>
           </div>
           <div class="dl">
@@ -348,8 +349,7 @@
           <div class="dl">
             <div class="dl-body">
               <h3>Build from source</h3>
-              <div class="code" id="cloneBox"><span class="code-text" id="cloneText">git clone
-                  https://github.com/harshshah6/SaavnMp3-Android.git</span><button type="button" id="copyBtn"
+              <div class="code" id="cloneBox"><span class="code-text" id="cloneText">git clone https://github.com/Harshshah6/SaavnMp3-Android.git</span><button type="button" id="copyBtn"
                   aria-label="Copy clone command"><svg class="i">
                     <use href="#i-copy" />
                   </svg></button></div>
@@ -357,7 +357,7 @@
             </div>
             <div class="dl-footer">
               <div class="req"><span class="chip">Android Studio</span><span class="chip">Java 17+</span><span
-                  class="chip">Kotlin 2.4.0</span><span class="chip">API 24+</span></div>
+                  class="chip">Kotlin 2.3.20</span><span class="chip">API 24+</span></div>
             </div>
           </div>
         </div>
